@@ -46,6 +46,7 @@ theorem equivalence_check (x : Int) : P x ↔ Q x := by
       -- rw means rewrite, it replaces x with 2 in the goal
       · rw [h1]
         -- norm_num takes this rewritten assumption h1 and solves 2^2 = 4, 4 = 4
+        -- note that norm_num works for integers while omega can use variables like x, norm_num works here since we rewrote x to 2
         norm_num
       -- second case where x = -2
       · rw [h2]
